@@ -34,7 +34,7 @@ runs:
     - id: judge-routes
       uses: chrono-harness/chrono-harness-judge-routes@354056a4ab5aba498f03aace6ec82e795ce5afcb
     - id: judge-workflow
-      uses: chrono-harness/chrono-harness-judge-workflow@0f82a9a358ce39cdc7a76c57ff64751628d2d881
+      uses: chrono-harness/chrono-harness-judge-workflow@511d3ad1c0fc986b8dcda5b1208166a86ef60838
     - id: runner
       uses: chrono-harness/chrono-harness-runner@82b6005cae388486f94aa60f9aa5a24b87b3b4df
     - id: test-git
