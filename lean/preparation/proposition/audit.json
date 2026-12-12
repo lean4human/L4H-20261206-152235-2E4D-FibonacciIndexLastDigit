@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound excludes k = 0 and k = 1. At k = 2, F₂ = 1, with 1 dividing F₂ and with remainders of 1 for both 2 and 3. The guard therefore admits the endpoint and the divisibility premises fail there.",
+      "clause": "full-statement",
+      "conclusion": "Membership entails k % 10 = 0 ∨ k % 10 = 2 ∨ k % 10 = 8. The frozen statement and the OEIS FORMULA both express this necessary direction.",
+      "definitions": "The frozen recurrence with F₀ = 0 and F₁ = 1 gives Nat.fib k. The three positive divisors use ordinary predecessor, identity and successor on the guarded domain. Base-ten Euclidean division identifies the units digit with k % 10.",
+      "dependencies": "The frozen target imports Mathlib.Data.Nat.Fib.Basic for Nat.fib and its standard recurrence. Natural arithmetic and the underlying logic supply the remaining notation. The pinned environment is Lean v4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The target needs no external theorem as a premise.",
+      "hypotheses": "The first arrow imposes 2 ≤ k. The next three arrows require that k−1, k and k+1 each divide the same F_k. The guarded implication ranges over every index passing those tests, with parity and any search cutoff absent from its premises.",
+      "nonvacuity": "At k = 108 the recurrence gives F₁₀₈ = 16641027750620563662096. Its remainders modulo 107, 108 and 109 are all zero, so all premises hold. Its units digit is 8.",
+      "quantifiers": "The universal binder ranges over k : ℕ and is followed, in order, by the lower bound and the three divisibility premises. Every integer k ≥ 2 has a unique natural representative. The recurrence is defined for every n ≥ 0.",
+      "scope_and_credit": "Chai Wah Wu contributed the conjecture in A221018 revision 27 on August 6, 2026 EDT. The sequence entry credits Alex Ratushnyak on May 3, 2013. The claim concerns the decimal restriction on members.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard is false at 0 and 1 and true at 2. At the included endpoint the smallest tested divisor is 1, so every tested divisor is positive.",
+      "clause": "index-domain",
+      "conclusion": "Every admissible integer index is covered by the guarded natural binder. The digit conclusion follows at such an index under the subsequent three premises.",
+      "definitions": "The inclusion of naturals into the integers gives an exact correspondence on k ≥ 2. On that range the natural predecessor k - 1 has its ordinary integer value and is positive.",
+      "dependencies": "The correspondence uses the order-preserving inclusion of naturals into integers, natural order and natural predecessor at k ≥ 2. No additional index condition is needed.",
+      "hypotheses": "The bound is inclusive and the original statement imposes it explicitly. The OEIS generator iterates from max(startvalue, 2), and its default startvalue is 2.",
+      "nonvacuity": "The domain starts at 2 and includes the admissible source example 108, which also passes the three divisibility tests.",
+      "quantifiers": "The frozen source begins with an arbitrary integer k ≥ 2. Lean binds k : ℕ universally, then puts 2 ≤ k first among the premises. OEIS uses a separate sequence ordinal n beginning at 1.",
+      "scope_and_credit": "The frozen README gives the explicit lower bound for the problem credited to Wu. The offset 1,1 in Ratushnyak's OEIS entry concerns the sequence listing, whose candidate Fibonacci indices are checked from 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition starts at 0 with the two stated seeds. The first recurrence step gives F₂ = F₀ + F₁ = 1.",
+      "clause": "fibonacci-definition",
+      "conclusion": "All three occurrences of Nat.fib k evaluate the same number F_k at the source index k.",
+      "definitions": "F₀ = 0 and F₁ = 1 with Fₙ₊₂ = Fₙ + Fₙ₊₁ uniquely determine the standard natural Fibonacci sequence. This is the sequence represented by Nat.fib.",
+      "dependencies": "The frozen import Mathlib.Data.Nat.Fib.Basic supplies Nat.fib in the pinned Mathlib environment. The standard zero and one values and the recurrence Nat.fib_add_two identify the sequence.",
+      "hypotheses": "The initial values and recurrence specify the sequence outright. The index guard 2 ≤ k governs the proposition, while the definition includes 0 and 1.",
+      "nonvacuity": "Iterating the stated recurrence from the seeds gives F₁₀₈ = 16641027750620563662096, the value used in the compatible membership example.",
+      "quantifiers": "The source fixes both initial values and the recurrence for all indices n ≥ 0. Nat.fib is defined on that domain, and the proposition evaluates it at the universally bound k.",
+      "scope_and_credit": "The frozen README fixes the standard Fibonacci convention, consistent with the A000045 cross-reference and the seeds in the A221018 program.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard makes all three divisors positive and natural subtraction exact. At k = 2 the divisors are 1, 2 and 3, and their respective remainders against F₂ are 0, 1 and 1.",
+      "clause": "adjacent-divisibility",
+      "conclusion": "All three membership tests are required together to apply the guarded implication and deduce the units-digit condition.",
+      "definitions": "For each d in k−1, k, k+1, the notation d ∣ Nat.fib k means F_k = d·q for some natural q. Positivity of d and nonnegativity of F_k make this equivalent to integer divisibility and to F_k mod d = 0.",
+      "dependencies": "The membership encoding uses Nat divisibility, natural predecessor and successor, and the equivalence of exact division and zero remainder for a positive divisor. The shared Fibonacci value comes from Nat.fib.",
+      "hypotheses": "All three conditions are premises. Nested implications require them together for the conclusion. OEIS NAME and COMMENTS list the same divisors, and the unrestricted generator filters on all three zero remainders.",
+      "nonvacuity": "At k = 108 the independently computed exact quotients for 107, 108 and 109 are 155523623837575361328, 154083590283523737612 and 152669979363491409744. All three remainders are zero.",
+      "quantifiers": "For every guarded k the three conditions concern the same k and F_k. Each divisibility separately asserts existence of a natural quotient for its own divisor.",
+      "scope_and_credit": "The three tests are the defining property of the sequence credited to Alex Ratushnyak. Wu's conjecture applies the resulting membership condition to the units digit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three numerals are distinct admissible residues in the interval 0 through 9. The zero alternative allows positive multiples of ten in the guarded domain. At the lower endpoint k = 2 the divisibility premises fail.",
+      "clause": "last-digit",
+      "conclusion": "The conclusion is exactly k % 10 = 0 ∨ k % 10 = 2 ∨ k % 10 = 8. The implication runs from membership to this digit condition.",
+      "definitions": "Writing k = 10q + r with 0 ≤ r < 10, k % 10 is r, the units digit of k. The ordered alternatives are the three equalities for r with 0, 2 and 8.",
+      "dependencies": "Natural remainder modulo 10 and base-ten Euclidean division interpret the units digit. Equality and logical disjunction express the alternatives directly.",
+      "hypotheses": "The only premises are the bound and three divisibilities already in scope. The FORMULA gives the restriction for sequence entries without a table-length hypothesis.",
+      "nonvacuity": "The tested member 108 has 108 = 10·10 + 8 and realizes the third alternative. The source requires membership to force one of the listed residues.",
+      "quantifiers": "The disjunction is required for every k satisfying the bound and all three divisibilities. The index n in the OEIS FORMULA selects a sequence entry a(n), which is the corresponding k.",
+      "scope_and_credit": "The first FORMULA is Wu's conjecture, inserted in revision 27. Its scope is a necessary digit restriction. Membership sufficiency and digit frequencies remain outside this conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "93861ddfb4c83d0131359047ca648cfd8d4a17b18a481be65a32930928d1ca2a",
+  "repository": "lean4human/L4H-20261206-152235-2E4D-FibonacciIndexLastDigit",
+  "reviewer_operation": "086ce903-25e7-461d-9e56-148c19336e06",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "At repository revision f72d9e9c559d7a2758b816b892cd1392629c53d2 the frozen README contains the complete statement at line 13, attribution at line 17 and the full Fibonacci definition at line 21. Its exact bytes and the accompanying frozen Target.lean match the GitHub tree blobs a983f01a8f44c6945fdc31707b8a73a2cc1fc798 and 158c47165e377ac53b482c6d34e6011a1bb1d7ff. The prepared target has the same bytes as the frozen Lean file. OEIS A221018 credits Alex Ratushnyak for the sequence entry on May 3, 2013. Its NAME and divisibility COMMENTS give all three membership tests. The generator with default start 2 tests each candidate k ≥ 2 and enumerates every passing k. The separate finite program's parity filter and the published term counts are implementation and observation details. The published FORMULA reads “a(n) % 10 == 0, 2, or 8 (conjectured).” The history shows Chai Wah Wu adding it in revision 27 on August 6, 2026 at 23:06:46 EDT. Revision 35 changes the table link. The published FORMULA repeats the same wording. The five proposal excerpts cover the whole mathematical statement, the integer lower bound, both Fibonacci seeds and recurrence, the conjunction of the three divisibilities and the one-way digit restriction. Each excerpt and Lean fragment occurs verbatim in the corresponding frozen content. The guarded natural domain preserves the integer predecessor and divisibility relations. At 2 the last two divisibility premises fail, and at 108 all three hold by direct recurrence and exact division. The source conjecture requires every member to satisfy the units-digit restriction. The preparation materials record a later solution reference. The frozen claim has no dependency on that reference.",
+  "source_digest": "61c16f24982120630729a2637693b5e7219362ab89135f017e69304124e273b3",
+  "target_id": "proposition"
+}
