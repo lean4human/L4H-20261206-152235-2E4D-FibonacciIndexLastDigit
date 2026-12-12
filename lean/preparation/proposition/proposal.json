@@ -70,7 +70,7 @@
     "nonvacuity": "The first listed OEIS member, k = 108, meets all the premises. The recurrence gives F₁₀₈ = 16641027750620563662096. Its exact quotients by 107, 108 and 109 are 155523623837575361328, 154083590283523737612 and 152669979363491409744, respectively, with zero remainder in each case. Thus the admissible range is inhabited, and 108 % 10 = 8. Membership is decided by the three divisibilities independently of the desired last-digit conclusion.",
     "preparer": "01a26b9f-07f6-70b1-9033-0d97048af9ff",
     "reviewer": "086ce903-25e7-461d-9e56-148c19336e06",
-    "source_sha256": "61c16f24982120630729a2637693b5e7219362ab89135f017e69304124e273b3",
+    "source_sha256": "663f9b6da487dc72a43b7a56a63dafcfe8b531d4c793790d2cfcd543ad52afab",
     "target_digest": "f938b58a8121cc3f2c5efcaa2df3039a72be8947bbafbf6ebd94524a607cdd6a"
   },
   "schema": "mathesis.paper-target-proposal.v1",
@@ -78,16 +78,16 @@
     "authors": [
       "Chai Wah Wu"
     ],
-    "locator": "Frozen README, Original statement (line 13) and Definitions and assumptions (line 21). OEIS A221018, NAME, the divisibility definition in COMMENTS and the first FORMULA as retained in revision 35. Revision 27 added that FORMULA entry.",
-    "path": "lean/preparation/portal-publication/README.md",
+    "locator": "Root README.md, Original statement (line 5), Source or original work (line 9), and Definitions and assumptions (line 13). OEIS A221018, NAME, the divisibility definition in COMMENTS and the first FORMULA as retained in revision 35. Revision 27 added that FORMULA entry.",
+    "path": "README.md",
     "prior_credit": "Alex Ratushnyak is credited for the A221018 sequence entry on 2013-05-03. Chai Wah Wu added the last-digit conjecture on 2026-08-06 EDT in revision 27. On 2026-09-09 the OEIS Server edit in revision 35 updated the table link.",
     "revision": "f72d9e9c559d7a2758b816b892cd1392629c53d2",
-    "sha256": "61c16f24982120630729a2637693b5e7219362ab89135f017e69304124e273b3"
+    "sha256": "663f9b6da487dc72a43b7a56a63dafcfe8b531d4c793790d2cfcd543ad52afab"
   },
-  "source_digest": "61c16f24982120630729a2637693b5e7219362ab89135f017e69304124e273b3",
+  "source_digest": "663f9b6da487dc72a43b7a56a63dafcfe8b531d4c793790d2cfcd543ad52afab",
   "sources": {
     "README.md": {
-      "sha256": "61c16f24982120630729a2637693b5e7219362ab89135f017e69304124e273b3"
+      "sha256": "663f9b6da487dc72a43b7a56a63dafcfe8b531d4c793790d2cfcd543ad52afab"
     }
   },
   "target": {
