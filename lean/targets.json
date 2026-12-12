@@ -9,5 +9,57 @@
   "harness_revision": "5387791f1d524bd114e7303a2df70f0a4a85bf9d",
   "repository": "lean4human/L4H-20261206-152235-2E4D-FibonacciIndexLastDigit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let F₀ = 0, F₁ = 1, and Fₙ₊₂ = Fₙ + Fₙ₊₁ for every integer n ≥ 0. Prove that for every integer k ≥ 2, if k−1, k and k+1 each divide the Fibonacci number F_k, then the last decimal digit of k is 0, 2 or 8. At the lower endpoint k = 2 the hypotheses fail because F₂ = 1 is divisible by neither 2 nor 3.",
+          "title": "The last digit of an index in OEIS A221018",
+          "value": "The first FORMULA entry of OEIS A221018 conjectures that every member of the sequence ends in 0, 2 or 8. The target expresses this decimal restriction under the three adjacent divisibility conditions that define membership.\n\nA checked topic proof would establish the universal decimal restriction in the pinned Lean profile. A first step is to deduce that F_k is even from the divisibilities by k and k+1. The conclusion leaves membership sufficiency and the frequency of the three digits open.\n\nChai Wah Wu added this conjecture to OEIS A221018 on August 6, 2026 EDT. Alex Ratushnyak is credited with the sequence entry on May 3, 2013. The later Trureturing settlement is recorded in Problems/wu221018-fibdiv.md at commit 802a93b613963c4a709e814281a52d1ce5a57701."
+        },
+        "zh": {
+          "statement": "设 F₀ = 0、F₁ = 1，且对每个整数 n ≥ 0，有 Fₙ₊₂ = Fₙ + Fₙ₊₁。证明对每个整数 k ≥ 2，若 k−1、k 和 k+1 均整除斐波那契数 F_k，则 k 的十进制个位数字为 0、2 或 8。在下界 k = 2 处，F₂ = 1，2 和 3 均不整除 F₂，故前提不成立。",
+          "title": "OEIS A221018 中下标的个位数字",
+          "value": "OEIS A221018 的 FORMULA 栏第一条猜想，该数列每一项的十进制个位数字均为 0、2 或 8。这个目标在定义成员资格的三项相邻整除条件下陈述该个位数限制。\n\n经核验的题仓证明将在固定 Lean 环境中建立这一普遍的个位数限制。可先由 k 和 k+1 中必有一个偶数及其整除条件推出 F_k 为偶数。成员的充分条件和三个个位数字的出现频率均在此命题范围之外。\n\nChai Wah Wu 于 2026 年 8 月 6 日（美国东部夏令时）加入此猜想。Alex Ratushnyak 于 2013 年 5 月 3 日建立数列条目。后续解答见 Trureturing 固定提交 802a93b613963c4a709e814281a52d1ce5a57701 的 Problems/wu221018-fibdiv.md。"
+        }
+      },
+      "review": {
+        "boundary_cases": "The Fibonacci recurrence starts with F₀ = 0 and F₁ = 1. Candidate indices k = 0 and k = 1 lie outside k ≥ 2, which also excludes a zero divisor and makes Nat subtraction at k−1 agree with ordinary subtraction. At k = 2, F₂ = 1 and the three divisors are 1, 2, 3. The predecessor condition holds and the other two fail, so the implication imposes no digit assertion at this endpoint. Each disjunct is an exact equality for the nonnegative remainder in 0,…,9. The 0 alternative means divisibility by ten and does not require k = 0.",
+        "correspondence": {
+          "conclusion": "For every candidate satisfying the guard and all three divisibilities, the base-ten least significant digit of k is 0, 2 or 8. This is exactly the disjunction k % 10 = 0 ∨ k % 10 = 2 ∨ k % 10 = 8 in the same order. No converse is asserted.",
+          "correspondence": "The OEIS NAME and divisibility COMMENTS define membership by the same three tests. The source generator starts at 2, and the first FORMULA imposes the residue condition on each listed-sequence member, without a finite index cutoff. Taking k = a(n) gives the guarded formulation. Conversely, every k ≥ 2 passing all three tests is a member and is reached by the increasing generator. Moving from the guarded integers to naturals preserves each test, and the nested implications preserve the conjunction of the premises and the single disjunctive conclusion. The frozen README makes the indexing and lower bound explicit. No external assumption is omitted.",
+          "definitions": "Nat.fib k denotes F_k with F₀ = 0, F₁ = 1 and Fₙ₊₂ = Fₙ + Fₙ₊₁ for each natural n. The expression d ∣ Nat.fib k means that there exists a natural quotient q with F_k = d·q. This agrees with divisibility over the integers on the guarded domain. Nat subtraction is exact for k−1 under 2 ≤ k. The operation k % 10 gives the unique decimal remainder in {0,…,9}.",
+          "hypotheses": "After the universal binder k : ℕ, the arrows encode 2 ≤ k, (k−1) ∣ F_k, k ∣ F_k, and (k+1) ∣ F_k in that order. The order of the three conjunction terms in the OEIS NAME and COMMENTS is immaterial. Under the lower bound, zero remainder is equivalent to the corresponding divisibility. No parity, primality, coprimality, upper bound, finite table or separate membership hypothesis occurs in the conjecture. The first Python example skips odd indices as an implementation choice. The later generator tests all k ≥ 2.",
+          "reviewer": "086ce903-25e7-461d-9e56-148c19336e06",
+          "scope": "The target asks for the universal necessary decimal condition from the first FORMULA of OEIS A221018. It leaves the converse, infinitude, frequency, density, and questions about A225219 outside its scope. The fixed Trureturing dossier Problems/wu221018-fibdiv.md and its theorem D5.S3.Arith.Congruence.WuAdjacentFibonacciResidues.result at 802a93b613963c4a709e814281a52d1ce5a57701 address the same proposition. This packet documents the original question and its later settlement reference. The authority for a topic proof and contribution credit comes from its separate trusted proof receipt.",
+          "source_statement": "Let $k\\ge 2$ be an integer. Suppose that $k-1$, $k$, and $k+1$ each divide the Fibonacci number $F_k$. Prove that the last decimal digit of $k$ is $0$, $2$, or $8$.\n\nThe Fibonacci numbers are indexed by $F_0=0$, $F_1=1$, and $F_{n+2}=F_n+F_{n+1}$ for $n\\ge 0$."
+        },
+        "dependencies": "The target imports Mathlib.Data.Nat.Fib.Basic and uses Nat.fib (standard initial values and Nat.fib_add_two), natural order, subtraction, addition, divisibility and remainder, equality and logical disjunction. The topic profile pins leanprover/lean4:v4.35.0, Mathlib at 56a005855ea17e0b0958f73ec801ae140b0a1679, and the Mathesis harness at 5387791f1d524bd114e7303a2df70f0a4a85bf9d. A source-supported proof starts by using that one of k and k+1 is even, so the given divisibilities imply 2 divides F_k. The later Trureturing proof uses D5.S1.Recurrence.GoldenFibDivisibility.fib_dvd_iff at indices 3, 4 and 5 at commit 802a93b613963c4a709e814281a52d1ce5a57701. This is an optional proof reference and adds no hypothesis or import to the frozen target.",
+        "domains": "The source quantifies over each integer k subject to k ≥ 2. These integers correspond bijectively to the natural numbers with 2 ≤ k. The definition of F uses natural indices n ≥ 0. In the OEIS notation a(n), n ≥ 1 is the ordinal in the sequence (offset 1,1), while k = a(n) is the candidate Fibonacci index. The source generator enumerates candidate k from 2 and filters on the three divisibilities. Universal quantification over sequence entries is therefore encoded by quantification over candidate k with the four guards in Lean. Each of k−1, k and k+1 is positive and F_k is a natural number. Integer and natural divisibility agree for these data because any integer quotient of F_k by a positive divisor is nonnegative.",
+        "evidence": {
+          "audit_sha256": "5d2111c3061c760a33a31ace8b7ef63b770fa8d7f1cc41cd494366acf316ea09",
+          "owner_pull_request": 9,
+          "proposal_sha256": "93861ddfb4c83d0131359047ca648cfd8d4a17b18a481be65a32930928d1ca2a"
+        },
+        "nonvacuity": "The first listed OEIS member, k = 108, meets all the premises. The recurrence gives F₁₀₈ = 16641027750620563662096. Its exact quotients by 107, 108 and 109 are 155523623837575361328, 154083590283523737612 and 152669979363491409744, respectively, with zero remainder in each case. Thus the admissible range is inhabited, and 108 % 10 = 8. Membership is decided by the three divisibilities independently of the desired last-digit conclusion.",
+        "preparer": "01a26b9f-07f6-70b1-9033-0d97048af9ff",
+        "reviewer": "086ce903-25e7-461d-9e56-148c19336e06",
+        "source_sha256": "61c16f24982120630729a2637693b5e7219362ab89135f017e69304124e273b3",
+        "target_digest": "f938b58a8121cc3f2c5efcaa2df3039a72be8947bbafbf6ebd94524a607cdd6a"
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "Frozen README, Original statement (line 13) and Definitions and assumptions (line 21). OEIS A221018, NAME, the divisibility definition in COMMENTS and the first FORMULA as retained in revision 35. Revision 27 added that FORMULA entry.",
+        "path": "lean/preparation/portal-publication/README.md",
+        "prior_credit": "Alex Ratushnyak is credited for the A221018 sequence entry on 2013-05-03. Chai Wah Wu added the last-digit conjecture on 2026-08-06 EDT in revision 27. On 2026-09-09 the OEIS Server edit in revision 35 updated the table link.",
+        "revision": "f72d9e9c559d7a2758b816b892cd1392629c53d2",
+        "sha256": "61c16f24982120630729a2637693b5e7219362ab89135f017e69304124e273b3"
+      },
+      "state": "ready",
+      "target_digest": "f938b58a8121cc3f2c5efcaa2df3039a72be8947bbafbf6ebd94524a607cdd6a"
+    }
+  }
 }
