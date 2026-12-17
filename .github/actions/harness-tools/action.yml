@@ -8,25 +8,25 @@ runs:
   using: composite
   steps:
     - id: cache
-      uses: chrono-harness/chrono-harness-cache@a5b79db6b54872bcb9755b2a352f5766ee5fbe27
+      uses: chrono-harness/chrono-harness-cache@9ec134be0c884cf3b68bce6bc7ff87b85f1d8ae9
     - id: ci
       uses: chrono-harness/chrono-harness-ci@d383665df9a4718a5b8f13ca961a43d5224a4a8b
     - id: diagnostics
-      uses: chrono-harness/chrono-harness-diagnostics@d4e99ea00dc68209104bf9bebbcd4d59a396554a
+      uses: chrono-harness/chrono-harness-diagnostics@8ae158300cf76402585229d8d07f8c1b46bed1f0
     - id: distribution
-      uses: chrono-harness/chrono-harness-distribution@b96aad48ff00023347be1f48e95ddb645f801158
+      uses: chrono-harness/chrono-harness-distribution@c59127e42d69c82e73b52ae77ba2e4aaf62b2260
     - id: host-release
       uses: chrono-harness/chrono-harness-host-release@60cf65e4486e02c95835dfc3183f6e6ff406e07f
     - id: instructions
       uses: chrono-harness/chrono-harness-instructions@5be1e4d3869bc6541885f4fbb55cbb069c73a58d
     - id: judge-ci
-      uses: chrono-harness/chrono-harness-judge-ci@e49edb2f8e758919bbc847bbdb8ba8b1ea24b91b
+      uses: chrono-harness/chrono-harness-judge-ci@2e40592399b281d1a4a83ee34522e67c31b489d2
     - id: judge-cost
-      uses: chrono-harness/chrono-harness-judge-cost@231362a510db34f73c5261991b944ba8f0640320
+      uses: chrono-harness/chrono-harness-judge-cost@f54a2a046e87f718f3a3f6ee46c9e41b082c99cb
     - id: judge-filemap
-      uses: chrono-harness/chrono-harness-judge-filemap@849c7c73cf4d6a8355393ac54319c1c972c28a08
+      uses: chrono-harness/chrono-harness-judge-filemap@bc8af3c70f6bec0772062f8518c92bb56491d954
     - id: judge-mixed
-      uses: chrono-harness/chrono-harness-judge-mixed@9ef8b1f4c6be6a5b5b44ccebbc34d2869786002a
+      uses: chrono-harness/chrono-harness-judge-mixed@fa10994a5a2597eb4e0a2958561b54515c28f845
     - id: judge-projects
       uses: chrono-harness/chrono-harness-judge-projects@414291a1df23b2fd8cf1d9468eb6e127d8367325
     - id: judge-registration
@@ -38,7 +38,7 @@ runs:
     - id: runner
       uses: chrono-harness/chrono-harness-runner@9d28eb0c4226dcffb1519eb22464589bd72af912
     - id: test-git
-      uses: chrono-harness/chrono-harness-test-git@6495eda35f54716677312bb216d23d3337afd615
+      uses: chrono-harness/chrono-harness-test-git@b8dd9968e9479c765708c610aaa95d8491842185
     - id: worktree
       uses: chrono-harness/chrono-harness-worktree@9a9819eed17aa16285e4c810a1d47c7832506621
     - id: recipes
