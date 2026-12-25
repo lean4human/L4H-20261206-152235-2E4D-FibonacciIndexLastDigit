@@ -120,7 +120,7 @@ jobs:
             chrono-inputs-install-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/workflows/check.yml', '.chrono-harness/install-tools.sh', '.config/mise/conf.d/*.toml') }}-
       - name: Install the fixed host bootstrap
         id: host-bootstrap
-        uses: chrono-harness/chrono-harness-host-bootstrap@e9b3c998553a2095503a1a9d560fc40eeba578f2
+        uses: chrono-harness/chrono-harness-host-bootstrap@80e1872b999f728b905936ae71cd47add10e69c3
       - name: Install the selected component Actions
         id: components
         uses: ./.github/actions/harness-tools
