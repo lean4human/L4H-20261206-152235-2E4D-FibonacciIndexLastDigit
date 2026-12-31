@@ -12,33 +12,33 @@ runs:
     - id: ci
       uses: chrono-harness/chrono-harness-ci@d383665df9a4718a5b8f13ca961a43d5224a4a8b
     - id: diagnostics
-      uses: chrono-harness/chrono-harness-diagnostics@d4e99ea00dc68209104bf9bebbcd4d59a396554a
+      uses: chrono-harness/chrono-harness-diagnostics@8ae158300cf76402585229d8d07f8c1b46bed1f0
     - id: distribution
-      uses: chrono-harness/chrono-harness-distribution@b96aad48ff00023347be1f48e95ddb645f801158
+      uses: chrono-harness/chrono-harness-distribution@c59127e42d69c82e73b52ae77ba2e4aaf62b2260
     - id: host-release
       uses: chrono-harness/chrono-harness-host-release@60cf65e4486e02c95835dfc3183f6e6ff406e07f
     - id: instructions
-      uses: chrono-harness/chrono-harness-instructions@5be1e4d3869bc6541885f4fbb55cbb069c73a58d
+      uses: chrono-harness/chrono-harness-instructions@850e4eb11a5e0054143d3196792ad0473cacda8b
     - id: judge-ci
-      uses: chrono-harness/chrono-harness-judge-ci@e49edb2f8e758919bbc847bbdb8ba8b1ea24b91b
+      uses: chrono-harness/chrono-harness-judge-ci@e22e56b58b3e94c16934029b78672229186053d1
     - id: judge-cost
-      uses: chrono-harness/chrono-harness-judge-cost@231362a510db34f73c5261991b944ba8f0640320
+      uses: chrono-harness/chrono-harness-judge-cost@57af703faa3fde43dfbda3b94f6d9c5e896afd2b
     - id: judge-filemap
-      uses: chrono-harness/chrono-harness-judge-filemap@849c7c73cf4d6a8355393ac54319c1c972c28a08
+      uses: chrono-harness/chrono-harness-judge-filemap@7a0a1785e0d02a1113c569aa995fa3c1f1ee9f20
     - id: judge-mixed
-      uses: chrono-harness/chrono-harness-judge-mixed@9ef8b1f4c6be6a5b5b44ccebbc34d2869786002a
+      uses: chrono-harness/chrono-harness-judge-mixed@e2767cc69fa01dbee4c6240fddabf4f859fe56cc
     - id: judge-projects
-      uses: chrono-harness/chrono-harness-judge-projects@414291a1df23b2fd8cf1d9468eb6e127d8367325
+      uses: chrono-harness/chrono-harness-judge-projects@41a7c34425bfc954763d30432a22147f604d0766
     - id: judge-registration
-      uses: chrono-harness/chrono-harness-judge-registration@7083130481d9559a6f11bde4807e96f72be96fae
+      uses: chrono-harness/chrono-harness-judge-registration@8e71d200395c1bc0c2aaf3b424731dff064fb9a1
     - id: judge-routes
-      uses: chrono-harness/chrono-harness-judge-routes@354056a4ab5aba498f03aace6ec82e795ce5afcb
+      uses: chrono-harness/chrono-harness-judge-routes@f57ca4530ce13b774ee18e73cdcba69d40c9e43d
     - id: judge-workflow
-      uses: chrono-harness/chrono-harness-judge-workflow@511d3ad1c0fc986b8dcda5b1208166a86ef60838
+      uses: chrono-harness/chrono-harness-judge-workflow@941acba20fbab09e5c3dd7098ba140a03dc471eb
     - id: runner
       uses: chrono-harness/chrono-harness-runner@9d28eb0c4226dcffb1519eb22464589bd72af912
     - id: test-git
-      uses: chrono-harness/chrono-harness-test-git@6495eda35f54716677312bb216d23d3337afd615
+      uses: chrono-harness/chrono-harness-test-git@b8dd9968e9479c765708c610aaa95d8491842185
     - id: worktree
       uses: chrono-harness/chrono-harness-worktree@9a9819eed17aa16285e4c810a1d47c7832506621
     - id: recipes
